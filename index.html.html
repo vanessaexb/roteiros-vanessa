@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiros — Vanessa Oliveira</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --dark: #1A1410;
+    --gold: #C4963A;
+    --warm: #8B6B4A;
+    --light-warm: #E8DDD0;
+    --tag-lider: #C4963A;
+    --tag-org: #7A9E8E;
+    --tag-mente: #8B6B9E;
+    --tag-fe: #C4785A;
+    --tag-vida: #6B8BAE;
+    --tag-maes: #C4607A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--dark);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,150,58,0.2);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,150,58,0.15);
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    color: #FAF7F2;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header h1 span { color: var(--gold); font-style: italic; }
+
+  header p {
+    margin-top: 12px;
+    color: rgba(250,247,242,0.5);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 30px 20px 10px;
+  }
+
+  .filter-btn {
+    border: none;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--light-warm);
+    color: var(--warm);
+  }
+
+  .filter-btn.active, .filter-btn:hover { background: var(--dark); color: var(--cream); }
+  .filter-btn[data-cat="lideranca"].active { background: var(--tag-lider); color: white; }
+  .filter-btn[data-cat="organizacao"].active { background: var(--tag-org); color: white; }
+  .filter-btn[data-cat="mentalidade"].active { background: var(--tag-mente); color: white; }
+  .filter-btn[data-cat="fe"].active { background: var(--tag-fe); color: white; }
+  .filter-btn[data-cat="vida"].active { background: var(--tag-vida); color: white; }
+  .filter-btn[data-cat="maes"].active { background: var(--tag-maes); color: white; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+    padding: 20px 30px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+
+  .card-top {
+    padding: 24px 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    color: white;
+  }
+
+  .tag-lideranca { background: var(--tag-lider); }
+  .tag-organizacao { background: var(--tag-org); }
+  .tag-mentalidade { background: var(--tag-mente); }
+  .tag-fe { background: var(--tag-fe); }
+  .tag-vida { background: var(--tag-vida); }
+  .tag-maes { background: var(--tag-maes); }
+
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--light-warm);
+    font-style: italic;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 14px 24px 10px;
+    color: var(--dark);
+  }
+
+  .card-hook {
+    font-size: 13px;
+    color: var(--warm);
+    padding: 0 24px 16px;
+    font-style: italic;
+    border-bottom: 1px solid var(--light-warm);
+  }
+
+  .card-body {
+    padding: 16px 24px 24px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: #3A3028;
+    display: none;
+  }
+
+  .card-body.open { display: block; }
+  .card-body p { margin-bottom: 14px; }
+  .card-body p:last-child { margin-bottom: 0; }
+
+  .card-body .cta {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--cream);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--dark);
+    border-left: 3px solid var(--gold);
+    font-style: italic;
+  }
+
+  .expand-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--warm);
+    padding: 0 24px 20px;
+    font-weight: 500;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: color 0.2s;
+  }
+  .expand-btn:hover { color: var(--dark); }
+  .expand-btn svg { transition: transform 0.3s; }
+  .expand-btn.open svg { transform: rotate(180deg); }
+
+  .progress-bar-wrap { max-width: 400px; margin: 0 auto 6px; position: relative; z-index: 1; }
+  .progress-bar-bg { background: rgba(255,255,255,0.1); border-radius: 100px; height: 6px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: var(--gold); border-radius: 100px; transition: width 0.4s ease; }
+  .progress-label { color: rgba(250,247,242,0.6); font-size: 13px; text-align: center; margin-bottom: 8px; position: relative; z-index: 1; }
+  .progress-label span { color: var(--gold); font-weight: 500; }
+
+  .check-btn {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif;
+    border: none; background: none; cursor: pointer;
+    padding: 12px 24px 16px; color: var(--warm);
+    transition: color 0.2s; border-top: 1px solid var(--light-warm); width: 100%;
+  }
+  .check-btn:hover { color: var(--dark); }
+  .check-btn .check-icon {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--light-warm);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; flex-shrink: 0;
+  }
+  .check-btn.gravado .check-icon { background: #5A9E7A; border-color: #5A9E7A; }
+  .check-btn.gravado { color: #5A9E7A; }
+  .check-btn.no-drive .check-icon { background: #4A7AB5; border-color: #4A7AB5; }
+  .check-btn.no-drive { color: #4A7AB5; }
+  .check-btn.postado .check-icon { background: #9B59B6; border-color: #9B59B6; }
+  .check-btn.postado { color: #9B59B6; }
+  .card.gravado { opacity: 0.65; }
+
+  .notes-area {
+    margin: 0 24px 20px;
+    width: calc(100% - 48px);
+    min-height: 70px;
+    border: 1.5px solid var(--light-warm);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--dark);
+    background: var(--cream);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    display: none;
+  }
+
+  .notes-area:focus { border-color: var(--gold); }
+  .notes-area.open { display: block; }
+
+  .notes-btn {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif;
+    border: none; background: none; cursor: pointer;
+    padding: 0 24px 14px; color: var(--warm);
+    transition: color 0.2s;
+  }
+  .notes-btn:hover { color: var(--dark); }
+  .notes-btn.has-note { color: var(--gold); }
+
+  .legenda-section {
+    margin: 0 24px 16px;
+    background: var(--cream);
+    border-radius: 10px;
+    border: 1px solid var(--light-warm);
+    overflow: hidden;
+    display: none;
+  }
+  .legenda-section.open { display: block; }
+  .legenda-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--light-warm);
+    font-size: 12px; font-weight: 500; color: var(--warm);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .copy-btn {
+    border: none; background: var(--dark); color: white;
+    padding: 4px 12px; border-radius: 100px; font-size: 11px;
+    font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500;
+    transition: opacity 0.2s;
+  }
+  .copy-btn:hover { opacity: 0.8; }
+  .legenda-text {
+    padding: 12px 14px; font-size: 13px; line-height: 1.7;
+    color: var(--dark); white-space: pre-wrap;
+  }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; padding: 16px 16px 60px; }
+    header { padding: 40px 20px 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Roteiros de <span>Reflexão</span></h1>
+  <p>Vanessa Oliveira · 20 roteiros · "Se eu pudesse deixar um conselho..."</p>
+  <div style="margin-top:20px;">
+    <p class="progress-label">🎬 Gravados: <span id="prog-count">0</span> · ☁️ No Drive: <span id="drive-count">0</span> · ✅ Postados: <span id="post-count">0</span> · de 20</p>
+    <div class="progress-bar-wrap"><div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-bar" style="width:0%"></div></div></div>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-cat="todos" onclick="filter('todos', this)">Todos (20)</button>
+  <button class="filter-btn" data-cat="maes" onclick="filter('maes', this)">Maternidade</button>
+  <button class="filter-btn" data-cat="vida" onclick="filter('vida', this)">Vida & Família</button>
+  <button class="filter-btn" data-cat="mentalidade" onclick="filter('mentalidade', this)">Mentalidade</button>
+  <button class="filter-btn" data-cat="lideranca" onclick="filter('lideranca', this)">Liderança</button>
+  <button class="filter-btn" data-cat="organizacao" onclick="filter('organizacao', this)">Organização</button>
+  <button class="filter-btn" data-cat="fe" onclick="filter('fe', this)">Fé & Propósito</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const roteiros = [
+  {
+    cat: "maes",
+    titulo: "Se eu pudesse deixar um conselho sobre telas e filhos...",
+    hook: "Falo como mãe de uma filha adulta e de uma criança — eu já vivi os dois lados.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nCada hora na frente da tela é uma hora a menos de algo que não volta.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #maternidade",
+    corpo: `<p>Se eu pudesse deixar um conselho pra toda mãe que está assistindo isso agora — e eu falo isso como mãe de uma filha adulta e de uma criança ainda pequena, então eu já vivi os dois lados disso — eu diria: limite as telas antes que você precise disputar com elas.</p>
+<p>Porque quando minha filha mais velha cresceu, esse não era o problema. Mas com a menor eu vejo de perto o que essa geração está enfrentando, e é diferente de tudo que a gente já viu. Não é só tempo de tela, é o que esse tempo substitui — a conversa na mesa do jantar, a brincadeira que exige criatividade, o tédio que ensina a criança a se virar, o olho no olho que constrói vínculo de verdade.</p>
+<p>E o que me preocupa de verdade não é só o desenvolvimento da criança em si, é o que ela deixa de aprender sobre o mundo enquanto está dentro de uma tela. A criança que passa horas no celular não está desenvolvendo atenção ao que acontece ao redor dela. Ela não está aprendendo a ler o humor de uma pessoa, a perceber quando alguém está triste, a sentir empatia de verdade — porque empatia não se aprende em vídeo, se aprende no contato, no olho no olho, no momento em que você está presente o suficiente pra notar o outro.</p>
+<p>E tem mais uma coisa que ninguém fala muito: a criança que cresce colada na tela perde a capacidade de se encantar com o que é simples. Ela perde a graça pela vida fora das telas — o prazer de uma conversa boa, de brincar na rua, de ficar em silêncio sem precisar se distrair. E quando ela crescer, vai precisar de estímulo cada vez maior pra sentir qualquer coisa.</p>
+<p>Eu entendo que é difícil. A tela acalma, entretém, dá cinco minutos de paz quando você está exausta de um dia inteiro. Eu conheço esse lugar. Mas o que eu aprendi é que cada hora na frente da tela é uma hora a menos de algo que não volta — e a conta disso aparece mais tarde, quando você menos espera.</p>
+<p>Não estou falando de proibir. Estou falando de escolher com consciência o que você quer que ocupe a atenção e o tempo do seu filho. Porque essa escolha é sua agora — e depois ela passa a ser dele.</p>`,
+    cta: "E você, como está lidando com isso na sua casa?"
+  },
+  {
+    cat: "maes",
+    titulo: "Se eu pudesse deixar um conselho para adolescentes sobre namorar cedo...",
+    hook: "Falo como mãe, não como alguém que quer estragar a festa.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nEssa fase é pra você se descobrir — antes de se entregar a alguém.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #maternidade",
+    corpo: `<p>Se eu pudesse deixar um conselho pra todo adolescente, seria esse: aproveite essa fase pra se descobrir antes de se entregar a alguém.</p>
+<p>Porque relacionamento cedo não é problema por si só. O problema é quando ele vira o centro de tudo numa fase em que você ainda nem sabe quem você é. Quando você começa a construir sua identidade em cima de outra pessoa antes de ter construído a sua própria.</p>
+<p>Eu vi isso acontecer — e talvez você também conheça alguém assim. A menina que largou os sonhos pelo namorado. O menino que perdeu os amigos porque o relacionamento tomou tudo. Gente que chegou na fase adulta sem saber o que gostava, o que queria, quem era — porque passou a adolescência inteira sendo metade de alguém.</p>
+<p>Essa fase é pra você. Pra descobrir o que te apaixona, o que te move, com quem você quer ser quando crescer. Relacionamento bom de verdade vem quando você já tem um chão seu pra oferecer — não quando você ainda está procurando onde pisar.</p>`,
+    cta: "E você, o que gostaria de ter ouvido quando era adolescente?"
+  },
+  {
+    cat: "maes",
+    titulo: "Se eu pudesse deixar um conselho pra toda mãe que trabalha e se sente culpada...",
+    hook: "Trabalhar não te faz uma mãe ausente. Te faz um exemplo.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nTrabalhar não te faz uma mãe ausente. Te faz um exemplo.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #maternidade",
+    corpo: `<p>Se eu pudesse deixar um conselho pra toda mãe que trabalha e carrega aquela culpa silenciosa de não estar presente o suficiente, seria esse: o problema não é você trabalhar. É achar que trabalhar te torna uma mãe menor.</p>
+<p>Porque os seus filhos não estão aprendendo só com o que você fala pra eles. Estão aprendendo com o que você faz. E quando eles te veem construindo algo com propósito, sendo fiel aos seus valores, se levantando quando não é fácil — isso forma caráter neles de um jeito que nenhuma tarde em casa substitui.</p>
+<p>Agora, presença de qualidade é diferente de quantidade de horas. Você pode estar em casa o dia inteiro no automático, ou pode estar presente de verdade em duas horas — olho no olho, sem celular, sem cabeça em outro lugar. Seu filho sente a diferença.</p>
+<p>A culpa que você carrega diz mais sobre o que a sociedade espera da mãe do que sobre quem você realmente é. Você está fazendo mais do que imagina — e seus filhos vão entender isso mais cedo do que você pensa.</p>`,
+    cta: "E você, já se pegou carregando essa culpa sem precisar?"
+  },
+  {
+    cat: "mentalidade",
+    titulo: "Se eu pudesse deixar um conselho pra quem está esperando estar pronta pra começar...",
+    hook: "O momento certo não vem. Você cria ele.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nO próximo passo não precisa estar perfeito. Ele só precisa existir.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #mentalidade",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem está esperando o momento certo pra começar — terminar o curso, a situação estabilizar, ter mais dinheiro guardado — seria esse: esse momento não existe, e quanto antes você aceitar isso, mais cedo você começa a construir de verdade.</p>
+<p>Eu já fui essa pessoa. Por muito tempo achei que estava me preparando, mas na verdade eu estava com medo — e a preparação era só uma forma bonita de não agir. E enquanto eu ficava organizando as condições perfeitas, tinha gente menos experiente do que eu já lá na frente, errando, ajustando, crescendo.</p>
+<p>O que eu aprendi na prática é que o preparo que você está buscando antes de começar só aparece depois que você começa. Ele vem do erro que você resolve porque não tem outra saída, da decisão tomada sem certeza, do problema que te ensina o que nenhum curso ensinaria.</p>
+<p>Quanto mais você espera, mais a espera vira um hábito — e você vai encontrando motivos novos pra continuar esperando. O próximo passo não precisa estar perfeito, ele só precisa existir.</p>`,
+    cta: "E você, o que está esperando pra começar?"
+  },
+  {
+    cat: "mentalidade",
+    titulo: "Se eu pudesse deixar um conselho pra quem confunde humildade com medo de ser vista...",
+    hook: "Diminuir o que você conquista não é humildade. É sabotagem disfarçada.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nDiminuir o que você conquista não é humildade. É sabotagem disfarçada.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #mentalidade",
+    corpo: `<p>Se eu pudesse deixar um conselho pra toda mulher que conquista algo relevante e na hora de receber o parabéns já vem com "ah, foi a equipe toda", "teve muita sorte", "ainda tem muito pra melhorar" — seria esse: presta atenção se isso é humildade de verdade ou se é medo.</p>
+<p>Medo de parecer arrogante. Medo de despertar inveja. Medo de ter que continuar entregando no mesmo nível se você admitir que foi boa nisso. Eu já fiz isso mais vezes do que gostaria de admitir.</p>
+<p>E o problema é que quando você diminui o que conquistou, você também diminui a sua própria percepção do que é capaz de fazer. Você manda uma mensagem pra você mesma de que o sucesso foi acidente, não competência — e aí fica esperando o próximo acidente ao invés de construir o próximo resultado.</p>
+<p>Humildade de verdade não é apagar a sua parte. É reconhecer o que é seu, dar crédito a quem contribuiu, e seguir sem precisar que todo mundo valide o quanto você foi bem. Você pode ser grata pela jornada e orgulhosa do resultado ao mesmo tempo — e os dois sentimentos são completamente saudáveis.</p>`,
+    cta: "E você, o que conquistou recentemente e não celebrou como merecia?"
+  },
+  {
+    cat: "mentalidade",
+    titulo: "Se eu pudesse deixar um conselho pra quem mede o próprio sucesso pelo ritmo dos outros...",
+    hook: "Você está atrasada em relação a quem, exatamente?",
+    legenda: "Se eu pudesse te dar um conselho...\n\nA única comparação que vale é com quem você era seis meses atrás.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #mentalidade",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem abre o Instagram e fica com aquela sensação de que está ficando pra trás — seria esse: pra trás de quem? Na corrida de quem?</p>
+<p>Porque você não entrou na mesma corrida que essas pessoas. Você tem uma trajetória diferente, um ponto de partida diferente, uma família diferente, um conjunto de recursos diferente, desafios que elas nunca tiveram e que você superou sem ninguém ver.</p>
+<p>Comparação com o resultado dos outros é o jeito mais rápido de perder o fio da sua própria história. Porque você vê a chegada deles, não o processo. Vê o que eles mostram, não o que custou. E começa a se medir por um parâmetro que não tem nada a ver com onde você está indo.</p>
+<p>A única comparação que faz sentido é com quem você era seis meses atrás. Um ano atrás. O que você não sabia fazer que hoje faz com naturalidade. O que te travava que hoje você atravessa sem pensar muito. Quando você coloca o foco aí, a sensação de atraso some — porque você consegue ver que está avançando, mesmo nos períodos em que parece que nada está acontecendo.</p>`,
+    cta: "E você, qual foi o seu maior avanço nos últimos seis meses?"
+  },
+  {
+    cat: "mentalidade",
+    titulo: "Se eu pudesse deixar um conselho pra quem romantiza o caos e chama de paixão...",
+    hook: "Trabalhar até não aguentar mais não é dedicação. É falta de estrutura.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nAmar o que você faz não é trabalhar enlouquecidamente por horas a fio. Isso não é paixão.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #mentalidade",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem acredita que sofrer pelo trabalho é sinal de que você ama o que faz — seria esse: amar o que você faz não é trabalhar enlouquecidamente por horas a fio. Isso não é paixão, isso é esgotamento com outro nome.</p>
+<p>Eu acreditei nessa narrativa por um tempo. Que trabalhar até a meia-noite era comprometimento, que quanto mais eu sacrificava, mais eu estava provando que era séria. E paguei caro — na saúde, nas relações, na qualidade das minhas decisões, na minha presença com as pessoas que eu amo.</p>
+<p>O negócio que consome tudo de você hoje não vai ter você amanhã. E de nada adianta construir algo grande se você chega lá destruída, sem saúde, sem relacionamento, sem a pessoa que você era quando começou.</p>
+<p>Você pode amar profundamente o que faz e ainda assim colocar limite no horário, tirar férias sem culpa, descansar sem precisar merecer. Sustentabilidade também é estratégia — e das mais importantes que existem.</p>`,
+    cta: "E você, já confundiu esgotamento com dedicação?"
+  },
+  {
+    cat: "lideranca",
+    titulo: "Se eu pudesse deixar um conselho pra toda líder que protege a equipe da verdade...",
+    hook: "Líder que omite não protege — sabota.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nAs pessoas não travam quando recebem a verdade. Elas travam quando sentem que estão sendo poupadas dela.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #lideranca",
+    corpo: `<p>Se eu pudesse deixar um conselho pra toda líder que segura informação porque acha que vai desanimar o time, seria esse: transparência não é fraqueza, é o que constrói um time de verdade.</p>
+<p>Porque quando você omite, sua equipe não fica protegida — ela fica no escuro. E equipe no escuro toma decisão errada, trabalha na direção errada, e quando a verdade aparece, e ela sempre aparece, a confiança vai junto.</p>
+<p>O que a maioria das líderes não percebe é que as pessoas não travam quando recebem a verdade. Elas travam quando sentem que estão sendo poupadas dela. Porque aí elas sabem que tem algo que você não está falando, e a imaginação começa a criar cenários muito piores do que a realidade.</p>
+<p>Quando você compartilha o que está acontecendo de verdade — os desafios, as incertezas, os números — sua equipe não entra em pânico. Ela se mobiliza. Porque se sente parte de algo real, não de uma performance.</p>`,
+    cta: "E você, tem alguma coisa que está segurando da sua equipe hoje?"
+  },
+  {
+    cat: "lideranca",
+    titulo: "Se eu pudesse deixar um conselho pra quem chama de família quem é equipe...",
+    hook: "Família perdoa tudo. Equipe tem resultado.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nCuidar da sua equipe e ter clareza de papéis não se contradizem. Um depende do outro.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #lideranca",
+    corpo: `<p>Se eu pudesse deixar um conselho pra toda líder que chama sua equipe de família, seria esse: cuidado com a confusão de papéis que vem junto com esse nome.</p>
+<p>Porque família não recebe feedback sem drama. Família não é desligada quando não entrega. Família cobra afeto acima de resultado. E aí você se vê segurando pessoa que não performa porque "é da família", deixando de falar a verdade porque vai magoar, carregando um negócio que não cresce porque virou uma dinâmica emocional.</p>
+<p>A gente quer que o ambiente seja leve, afetuoso, próximo — e isso é possível. Mas sem confundir os papéis. Equipe tem respeito, tem cuidado, tem propósito compartilhado, e também tem clareza sobre o que se espera de cada pessoa.</p>
+<p>Você pode se importar profundamente com quem trabalha com você e ainda assim ter uma conversa difícil quando precisa, tomar uma decisão dura quando o negócio pede. Cuidar da sua equipe e ter clareza de papéis não se contradizem — na verdade, um depende do outro.</p>`,
+    cta: "E você, já sentiu essa confusão de papéis no seu negócio?"
+  },
+  {
+    cat: "lideranca",
+    titulo: "Se eu pudesse deixar um conselho pra quem precisa ser a mais inteligente da sala...",
+    hook: "Quando você precisa ter a última palavra pra tudo, é insegurança — não liderança.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nO seu negócio cresce quando a inteligência coletiva é maior do que a sua sozinha.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #lideranca",
+    corpo: `<p>Se eu pudesse deixar um conselho pra toda líder que chega na reunião já com tudo decidido, deixa a pessoa falar, balança a cabeça, e no final faz do jeito que ia fazer de qualquer forma, seria esse: você está afastando as pessoas melhores sem perceber.</p>
+<p>Porque quem pensa de verdade não fica muito tempo num lugar onde o pensamento dela não importa. E você vai ficando rodeada só de quem concorda — o que parece confortável, mas é o ambiente mais perigoso pra um negócio crescer.</p>
+<p>A pergunta que mudou isso pra mim foi simples: eu estou pedindo opinião pra validar o que já penso, ou pra ouvir o que ainda não vi? Quando a resposta passou a ser a segunda, as conversas mudaram. As decisões melhoraram. E o time começou a se sentir parte do negócio de verdade.</p>
+<p>O seu negócio cresce quando a inteligência coletiva é maior do que a sua sozinha — e isso só acontece quando você abre espaço real pra isso acontecer.</p>`,
+    cta: "E você, consegue dizer 'você sabe mais do que eu nisso' pra alguém da sua equipe?"
+  },
+  {
+    cat: "lideranca",
+    titulo: "Se eu pudesse deixar um conselho sobre contratar por currículo...",
+    hook: "Habilidade se aprende. Postura é muito mais difícil de mudar.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nVocê pode treinar habilidade. Mas não consegue treinar caráter em quem não quer desenvolvê-lo.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #lideranca",
+    corpo: `<p>Se eu pudesse deixar um conselho pra toda líder que já contratou alguém impressionante no papel e três meses depois estava lidando com drama, falta de comprometimento ou uma comunicação que não funcionava com ninguém, seria esse: currículo conta o histórico técnico, não o caráter.</p>
+<p>Ele não conta como a pessoa age sob pressão, como recebe um feedback difícil, como se comporta quando as coisas não saem como planejado, como ela trata as pessoas ao redor quando ninguém está olhando. E é exatamente aí que a maioria dos problemas começa.</p>
+<p>Contratar bem é desacelerar no processo seletivo. É fazer perguntas que revelam postura, não só capacidade. É prestar atenção em como a pessoa fala dos lugares onde trabalhou antes, como ela descreve os conflitos que teve, o que ela diz sobre os próprios erros.</p>
+<p>Competência sem alinhamento de valores cria um problema que você vai carregar todo dia. Você pode treinar habilidade — mas não consegue treinar caráter em quem não quer desenvolvê-lo.</p>`,
+    cta: "E você, qual foi o maior aprendizado de contratação que já teve?"
+  },
+  {
+    cat: "organizacao",
+    titulo: "Se eu pudesse deixar um conselho pra quem usa a cabeça como agenda...",
+    hook: "Memória não é sistema. Nunca foi.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nSua cabeça foi feita pra pensar, não pra guardar lista de tarefas.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #produtividade",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem acorda às três da manhã lembrando que esqueceu de mandar aquele e-mail, fica no meio de uma reunião pensando na tarefa que ainda não fez, termina o dia com aquela sensação de que alguma coisa ficou pra trás — seria esse: sua cabeça não foi feita pra isso.</p>
+<p>Por muito tempo achei que era falta de foco, que eu precisava me concentrar mais, ser mais disciplinada. Mas o problema não era foco, era que eu estava pedindo pra minha cabeça fazer um trabalho que não é dela. Sua mente foi feita pra pensar, criar, resolver problemas, tomar decisões — não pra guardar lista de tarefas e prazo de entrega.</p>
+<p>Quando eu comecei a tirar da cabeça e colocar num lugar só — tudo, sem filtro, sem julgar se era importante o suficiente — a minha clareza mudou. A minha paz mudou. A qualidade das minhas decisões mudou.</p>
+<p>Organização não é burocracia, não é perfeccionismo, não é perda de tempo. É o que te libera pra ser estratégica em vez de só reativa.</p>`,
+    cta: "E você, o que ainda está só na sua cabeça que deveria estar em algum lugar?"
+  },
+  {
+    cat: "organizacao",
+    titulo: "Se eu pudesse deixar um conselho pra quem chama de reunião o que é falta de processo...",
+    hook: "Reunião pra resolver o que já deveria estar documentado é desperdício com data marcada.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nQuando a sua operação depende de reunião pra funcionar, ela é frágil.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #produtividade",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem tem toda semana a mesma reunião, as mesmas dúvidas aparecendo, as mesmas decisões sendo tomadas de novo porque ninguém registrou como foi da última vez — seria esse: o problema não é a reunião, é o que está faltando por trás dela.</p>
+<p>Eu já operei assim por um bom tempo e achava que era normal, que fazia parte de ter uma equipe. Mas o que percebi é que quando a sua operação depende de reunião pra funcionar, ela é frágil. Se você sumiu, se alguém faltou, se a agenda não encaixou — tudo trava.</p>
+<p>Cada reunião recorrente que você tem deveria te fazer perguntar: isso aqui poderia virar um processo? Poderia estar documentado? Poderia ser resolvido sem precisar juntar todo mundo? Quando comecei a documentar os processos — quem faz o quê, quando, como — as reuniões que precisavam existir ficaram mais curtas e produtivas. E as que não precisavam existir simplesmente sumiram.</p>
+<p>Processo não é engessamento, é o que faz o negócio funcionar sem você precisar estar no meio de tudo o tempo todo.</p>`,
+    cta: "E você, quantas reuniões da sua semana poderiam virar um processo documentado?"
+  },
+  {
+    cat: "organizacao",
+    titulo: "Se eu pudesse deixar um conselho pra quem começa o dia sem saber o que é prioridade...",
+    hook: "Urgente e importante não são a mesma coisa — e confundir os dois custa caro.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nQuando você não define o que é prioridade, o dia define por você.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #produtividade",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem abre o celular de manhã e já entra em modo de apagar incêndio — responde mensagem, resolve o que apareceu, atende o que está gritando mais alto — e às três da tarde percebe que não fez nada do que realmente importava — seria esse: quando você não define o que é prioridade, o dia define por você.</p>
+<p>E o dia sempre vai escolher o urgente, não o importante. Urgente é o que grita. Importante é o que transforma. E raramente as duas coisas são a mesma.</p>
+<p>Quando eu comecei a definir uma única tarefa — a mais importante do dia — antes de abrir qualquer mensagem, qualquer e-mail, qualquer rede social, o meu dia mudou completamente. Não porque eu fiz mais coisas, mas porque eu fiz a coisa certa. A que realmente movia a agulha.</p>
+<p>Você escolhe todos os dias se vai deixar o dia acontecer com você ou se vai acontecer com o dia. E essa escolha começa antes de qualquer notificação aparecer na tela.</p>`,
+    cta: "E você, qual é a sua tarefa mais importante amanhã?"
+  },
+  {
+    cat: "fe",
+    titulo: "Se eu pudesse deixar um conselho pra quem está esperando uma resposta de Deus...",
+    hook: "O atraso de Deus não é abandono. É preparo.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nO atraso de Deus não é abandono. É preparo.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #fepropósito",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem pediu com toda a fé do mundo, com oração, com consistência — e não veio — e está se perguntando onde errou, o que fez de diferente, por que pra outros parece mais fácil — seria esse: algumas coisas que pedimos, se chegassem antes da hora, seriam uma carga pesada demais pra carregar.</p>
+<p>Eu já estive nesse lugar, e foi um dos períodos mais difíceis que vivi. E o que entendi com o tempo — não de forma fácil, mas de forma real — é que o atraso de Deus não é abandono. É preparo. É o período em que você está sendo construída por dentro, no caráter, na maturidade, na capacidade de sustentar o que está vindo.</p>
+<p>Tudo que chegou na minha vida no momento certo, eu consigo olhar pra trás e ver que eu não estava pronta antes. Que se tivesse chegado quando eu pedi, eu teria desperdiçado ou destruído sem querer.</p>
+<p>O processo não é punição. É parte da construção. E muitas vezes o que você aprende esperando é exatamente o que vai te qualificar pra receber e sustentar o que pediu.</p>`,
+    cta: "E você, o que o período de espera te ensinou que a chegada não ensinaria?"
+  },
+  {
+    cat: "fe",
+    titulo: "Se eu pudesse deixar um conselho pra quem separa fé de gestão...",
+    hook: "Fé sem processo é só expectativa com roupagem espiritual.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nFé é a fundação. Gestão é a construção. Os dois andam juntos.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #fepropósito",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem acredita que confiar em Deus significa não precisar de planejamento, que organizar demais é falta de fé — seria esse: vai pra Bíblia e olha o que os maiores homens de fé fizeram na prática.</p>
+<p>Noé tinha projeto de arca, detalhado, com medidas e materiais. Neemias tinha planta de muro, cronograma e estratégia de segurança. José tinha plano de armazenamento que salvou nações inteiras. Esses eram homens de fé profunda — e eram também excelentes gestores.</p>
+<p>Fé e gestão não se opõem. Fé é a fundação, é o que te move quando os números não fecham, quando o cenário assusta, quando a lógica humana diria pra desistir. Gestão é a construção, é como você honra o que acredita com excelência e responsabilidade.</p>
+<p>Quando você mistura as duas — quando você ora e planeja, confia e executa — você não está sendo menos espiritual. Você está sendo mais inteira. O seu negócio pode ser fruto da fé e da excelência ao mesmo tempo. Na verdade, eu acredito que é exatamente isso que ele deveria ser.</p>`,
+    cta: "E você, como integra fé e estratégia no seu dia a dia?"
+  },
+  {
+    cat: "fe",
+    titulo: "Se eu pudesse deixar um conselho pra quem carrega sozinha o que não é seu...",
+    hook: "Você foi chamada pra missão, não pro martírio.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nVocê foi chamada pra ser fiel no que é seu. O resto tem um dono — e não é você.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #fepropósito",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem acorda cansada, vai dormir cansada, e no meio do dia tem aquela sensação de que o peso é pesado demais mas não pode soltar porque é responsabilidade sua — seria esse: você está carregando a sua parte ou a parte de Deus também?</p>
+<p>Porque tem coisa que não é sua pra resolver. Que não depende de mais esforço, mais horas, mais estratégia, mais sacrifício. Depende de entrega. Depende de você chegar num ponto e dizer: fiz o que era meu, o resto eu solto.</p>
+<p>E isso não é desistência. Não é fraqueza. Às vezes é o ato de fé mais corajoso que existe — porque é muito mais fácil continuar carregando do que admitir que tem coisas fora do seu controle e que tudo bem que seja assim.</p>
+<p>Você foi chamada pra ser fiel no que é seu. Pra fazer bem feito a sua parte. O resto tem um dono — e não é você.</p>`,
+    cta: "E você, o que está carregando hoje que precisa soltar?"
+  },
+  {
+    cat: "vida",
+    titulo: "Se eu pudesse deixar um conselho pra quem está adiando a vida esperando o negócio ficar pronto...",
+    hook: "O negócio nunca vai estar pronto. Mas a vida está acontecendo agora.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nO momento que passou, passou — e nenhum resultado de negócio compensa isso.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #vidareal",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem cancelou viagem com os filhos porque tinha muito a resolver, adiou o jantar com o marido porque a semana estava pesada, prometeu pra si mesma que quando estabilizar vai ter mais tempo — seria esse: esse momento não vai chegar do jeito que você está esperando.</p>
+<p>Cada fase tem o seu peso, cada crescimento traz novos desafios, e o "quando estabilizar" vai se movendo junto com você. Eu precisei entender isso na prática, e doeu — porque significa que eu estava esperando uma condição que nunca ia chegar pra viver coisas que não podiam mais esperar.</p>
+<p>Minha filha não vai ter de novo a idade que ela tem hoje. A conversa que eu não tive com o João essa semana não tem como ser recuperada. O momento que passou, passou — e nenhum resultado de negócio compensa isso.</p>
+<p>Presença com a família não é recompensa por resultado. É parte de quem você escolheu ser quando decidiu construir tudo isso. Se o negócio está te impedindo de ser essa pessoa, alguma coisa na equação precisa mudar.</p>`,
+    cta: "E você, o que está adiando que não pode mais esperar?"
+  },
+  {
+    cat: "vida",
+    titulo: "Se eu pudesse deixar um conselho pra quem finge que está bem quando não está...",
+    hook: "Força não é ausência de fragilidade. É honestidade sobre ela.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nGuardar o peso sozinha não te torna mais forte. Só te deixa mais sozinha.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #vidareal",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem abre o Instagram nos dias difíceis e posta algo inspirador, vai pra reunião e sorri, responde "tudo bem" pra todo mundo — sendo que por dentro está exausta, em dúvida, sem saber o próximo passo — seria esse: guardar o peso sozinha não te torna mais forte. Só te deixa mais sozinha.</p>
+<p>Eu já fiz isso por muito tempo. E o problema não é só o desgaste de performar uma versão de você que não existe naquele momento — é o isolamento que vem junto. Porque quando você esconde como está, você também se fecha pra receber o que precisava receber.</p>
+<p>Você não precisa expor tudo pra todo mundo. Mas precisa ter pelo menos uma pessoa — uma — com quem você pode ser completamente honesta sobre como as coisas estão de verdade.</p>
+<p>A versão mais inteira de você não é a que nunca fraqueja. É a que sabe quando precisa de apoio e não tem vergonha de pedir.</p>`,
+    cta: "E você, tem alguém com quem pode ser completamente honesta?"
+  },
+  {
+    cat: "vida",
+    titulo: "Se eu pudesse deixar um conselho pra quem trata descanso como fraqueza...",
+    hook: "Você não precisa merecer o descanso. Você precisa dele pra funcionar.",
+    legenda: "Se eu pudesse te dar um conselho...\n\nDescanso não é o oposto de produtividade. É parte dela.\n\nAssiste até o final. 👇\n\n.\n.\n.\n#reflexao #conselho #crescimentopessoal #mulherqueempreende #vidareal",
+    corpo: `<p>Se eu pudesse deixar um conselho pra quem acha que parar é sinal de que não quer tanto quanto deveria, que descanso é um privilégio que você ganha depois de ter feito tudo — seria esse: o seu melhor pensamento estratégico não vai surgir quando você está exausta.</p>
+<p>A sua melhor decisão não vem de um cérebro que não desligou em semanas. A sua melhor versão como líder, como mãe, como mulher, não aparece quando você está no limite. Eu descobri que os meus melhores insights vinham depois que eu parava — depois de uma caminhada, de um momento de silêncio, de um fim de semana longe das telas.</p>
+<p>Não porque eu estava sendo improdutiva, mas porque eu estava deixando minha mente processar o que não consegue processar quando está em modo de execução constante.</p>
+<p>Descanso não é o oposto de produtividade. É parte dela. É manutenção. E assim como você não consegue rodar um negócio com uma equipe que nunca descansa, você não consegue rodar um negócio sendo a líder que nunca descansa.</p>`,
+    cta: "E você, quando foi a última vez que descansou sem culpa?"
+  }
+];
+
+function togglePostado(btn, idx) {
+  const postados = JSON.parse(localStorage.getItem('postados') || '[]');
+  const pos = postados.indexOf(idx);
+  if (pos === -1) { postados.push(idx); } else { postados.splice(pos, 1); }
+  localStorage.setItem('postados', JSON.stringify(postados));
+  const isPostado = postados.includes(idx);
+  btn.classList.toggle('postado', isPostado);
+  btn.innerHTML = isPostado
+    ? `<div class="check-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div> Postado ✓`
+    : `<div class="check-icon"></div> Marcar como postado`;
+  updateProgress();
+}
+
+function toggleDrive(btn, idx) {
+  const drives = JSON.parse(localStorage.getItem('drives') || '[]');
+  const pos = drives.indexOf(idx);
+  if (pos === -1) { drives.push(idx); } else { drives.splice(pos, 1); }
+  localStorage.setItem('drives', JSON.stringify(drives));
+  const isDrive = drives.includes(idx);
+  btn.classList.toggle('no-drive', isDrive);
+  btn.innerHTML = isDrive
+    ? `<div class="check-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div> No Drive para edição ✓`
+    : `<div class="check-icon"></div> Marcar como enviado ao Drive`;
+}
+
+function toggleLegenda(btn) {
+  const section = btn.nextElementSibling;
+  const open = section.classList.toggle('open');
+  btn.innerHTML = open ? '📋 Fechar legenda' : '📋 Ver legenda pronta';
+}
+
+function copyLegenda(btn) {
+  const text = btn.closest('.legenda-section').querySelector('.legenda-text').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copiado ✓';
+    setTimeout(() => btn.textContent = 'Copiar', 2000);
+  });
+}
+
+function toggleNotes(btn, idx) {
+  const textarea = btn.nextElementSibling;
+  const open = textarea.classList.toggle('open');
+  btn.innerHTML = open ? '📝 Fechar notas' : (textarea.value ? '📝 Ver notas' : '📝 Adicionar notas');
+}
+
+function saveNote(textarea, idx) {
+  const notes = JSON.parse(localStorage.getItem('notes') || '{}');
+  notes[idx] = textarea.value;
+  localStorage.setItem('notes', JSON.stringify(notes));
+  const btn = textarea.previousElementSibling;
+  btn.classList.toggle('has-note', !!textarea.value);
+}
+
+function updateProgress() {
+  const gravados = JSON.parse(localStorage.getItem('gravados') || '[]');
+  const drives = JSON.parse(localStorage.getItem('drives') || '[]');
+  const postados = JSON.parse(localStorage.getItem('postados') || '[]');
+  document.getElementById('prog-count').textContent = gravados.length;
+  document.getElementById('drive-count').textContent = drives.length;
+  document.getElementById('post-count').textContent = postados.length;
+  document.getElementById('prog-bar').style.width = (postados.length / roteiros.length * 100) + '%';
+}
+
+function toggleGravado(btn, idx) {
+  const gravados = JSON.parse(localStorage.getItem('gravados') || '[]');
+  const pos = gravados.indexOf(idx);
+  if (pos === -1) { gravados.push(idx); } else { gravados.splice(pos, 1); }
+  localStorage.setItem('gravados', JSON.stringify(gravados));
+  const isGravado = gravados.includes(idx);
+  btn.classList.toggle('gravado', isGravado);
+  btn.closest('.card').classList.toggle('gravado', isGravado);
+  btn.innerHTML = isGravado
+    ? `<div class="check-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div> Gravado ✓`
+    : `<div class="check-icon"></div> Marcar como gravado`;
+  updateProgress();
+}
+
+function renderCards(filtro) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const gravados = JSON.parse(localStorage.getItem('gravados') || '[]');
+  const filtrados = filtro === 'todos' ? roteiros : roteiros.filter(r => r.cat === filtro);
+  filtrados.forEach((r) => {
+    const idx = roteiros.indexOf(r);
+    const num = idx + 1;
+    const isGravado = gravados.includes(idx);
+    const drives = JSON.parse(localStorage.getItem('drives') || '[]');
+    const isDrive = drives.includes(idx);
+    const postados = JSON.parse(localStorage.getItem('postados') || '[]');
+    const isPostado = postados.includes(idx);
+    const notes = JSON.parse(localStorage.getItem('notes') || '{}');
+    const savedNote = notes[idx] || '';
+    const card = document.createElement('div');
+    card.className = 'card' + (isGravado ? ' gravado' : '');
+    const tagClass = {lideranca:'tag-lideranca',organizacao:'tag-organizacao',mentalidade:'tag-mentalidade',fe:'tag-fe',vida:'tag-vida',maes:'tag-maes'}[r.cat];
+    const tagLabel = {lideranca:'Liderança',organizacao:'Organização',mentalidade:'Mentalidade',fe:'Fé & Propósito',vida:'Vida & Família',maes:'Maternidade'}[r.cat];
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="tag ${tagClass}">${tagLabel}</span>
+        <span class="card-num">#${String(num).padStart(2,'0')}</span>
+      </div>
+      <div class="card-title">${r.titulo}</div>
+      <div class="card-hook">${r.hook}</div>
+      <button class="expand-btn" onclick="toggle(this)">
+        Ver roteiro completo
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="card-body">
+        ${r.corpo}
+        <div class="cta">${r.cta}</div>
+      </div>
+      <button class="check-btn ${isGravado ? 'gravado' : ''}" onclick="toggleGravado(this, ${idx})">
+        <div class="check-icon">${isGravado ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}</div>
+        ${isGravado ? 'Gravado ✓' : 'Marcar como gravado'}
+      </button>
+      <button class="check-btn ${isDrive ? 'no-drive' : ''}" onclick="toggleDrive(this, ${idx})" style="border-top:none; padding-top:4px;">
+        <div class="check-icon">${isDrive ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}</div>
+        ${isDrive ? 'No Drive para edição ✓' : 'Marcar como enviado ao Drive'}
+      </button>
+      <button class="check-btn ${isPostado ? 'postado' : ''}" onclick="togglePostado(this, ${idx})" style="border-top:none; padding-top:4px;">
+        <div class="check-icon">${isPostado ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}</div>
+        ${isPostado ? 'Postado ✓' : 'Marcar como postado'}
+      </button>
+      <button class="notes-btn ${savedNote ? 'has-note' : ''}" onclick="toggleNotes(this, ${idx})">
+        📝 ${savedNote ? 'Ver notas' : 'Adicionar notas'}
+      </button>
+      <textarea class="notes-area" placeholder="Anote aqui ideias, ajustes, data de gravação..." onchange="saveNote(this, ${idx})">${savedNote}</textarea>
+      <button class="notes-btn" onclick="toggleLegenda(this)" style="color:var(--gold)">
+        📋 Ver legenda pronta
+      </button>
+      <div class="legenda-section">
+        <div class="legenda-header">
+          Legenda para Instagram
+          <button class="copy-btn" onclick="copyLegenda(this)">Copiar</button>
+        </div>
+        <div class="legenda-text">${r.legenda}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  updateProgress();
+}
+
+function toggle(btn) {
+  const body = btn.nextElementSibling;
+  const open = body.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  btn.innerHTML = open
+    ? `Fechar roteiro <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>`
+    : `Ver roteiro completo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+}
+
+function filter(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(cat);
+}
+
+renderCards('todos');
+</script>
+</body>
+</html>
